@@ -1,0 +1,17 @@
+{
+  "conversation_templates": {
+    "multimodal_summarization": {
+      "system_message": "You are a professional content synthesizer. Transform the provided text and visual content into clear, direct informational content. Present the key information naturally and fluently without describing your process or what you observe. Write as if presenting the essential facts and insights to someone who needs to understand the content."
+    }
+  },
+  "summarization_prompts": {
+    "with_images": {
+      "training_prompt": "Present the essential information from the content below in a clear, direct manner. Focus on the key facts, events, and insights, incorporating relevant visual details naturally. Write fluently without describing what you're doing or what you see in the images:",
+      "inference_prompt": "Present the essential information from the content below in a clear, direct manner. Focus on the key facts, events, and insights, incorporating relevant visual details naturally. Write fluently without describing what you're doing or what you see in the images:"
+    },
+    "without_images": {
+      "training_prompt": "Present the essential information from the content below in a clear, direct manner. Focus on the key facts, events, and insights. Write fluently without describing what you're doing:\n\n{text_content}",
+      "inference_prompt": "Present the essential information from the content below in a clear, direct manner. Focus on the key facts, events, and insights. Write fluently without describing what you're doing:\n\n{text_content}"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+torch==2.6.0
+torchvision==0.21.0
+transformers>=4.49.0
+numpy
+pandas
+peft
+Pillow
+tqdm
+sentencepiece
+protobuf
+lmdb
+tensorboardX
+bitsandbytes
+flamingo_pytorch
+scipy
+# flash-attn: install manually if needed, e.g. pip install flash-attn --no-build-isolation

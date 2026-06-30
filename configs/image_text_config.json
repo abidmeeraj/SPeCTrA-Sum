@@ -1,0 +1,115 @@
+{
+  "cache": {
+    "cache_directory": "~/.cache/huggingface"
+  },
+  "prompts": {
+    "config_path": "configs/prompts_config.json"
+  },
+  "model": {
+    "model_name_or_path": "llava-hf/llava-onevision-qwen2-7b-ov-hf",
+    "use_native_api": true
+  },
+  "flamingo": {
+    "enable_flamingo_processing": true,
+    "use_dvp": true,
+    "num_latents": 32,
+    "perceiver_depth": 4,
+    "dvp_layers": 24,
+    "gated_attention_layers": [8, 16, 24],
+    "ff_mult": 2,
+    "max_images": null,
+    "use_data_max_images": true
+  },
+  "data": {
+    "data_path": "data/anchored_train_dataset.csv",
+    "validation_path": "data/anchored_validation_dataset.csv",
+    "test_path": "data/anchored_test_dataset.csv",
+    "raw_images_lmdb_path": "data/Images_LMDBs/train_images.lmdb",
+    "raw_images_validation_lmdb_path": "data/Images_LMDBs/validation_images.lmdb",
+    "raw_images_test_lmdb_path": "data/Images_LMDBs/test_images.lmdb",
+    "max_images": 5,
+    "max_input_len": 2048,
+    "train_subset_size": 0,
+    "validation_subset_size": 0,
+    "test_subset_size": 0
+  },
+  "training": {
+    "output_dir": "checkpoints/DVP_Model/",
+    "resume_from_checkpoint": "auto",
+    "num_train_epochs": 2,
+    "per_device_train_batch_size": 1,
+    "per_device_eval_batch_size": 1,
+    "gradient_accumulation_steps": 1,
+    "learning_rate": null,
+    "optim": "adafactor",
+    "adafactor_scale_parameter": true,
+    "adafactor_relative_step": true,
+    "adafactor_warmup_init": true,
+    "adafactor_clip_threshold": 1.0,
+    "max_grad_norm": 0,
+    "fp16": false,
+    "bf16": true,
+    "weight_decay": 0.0,
+    "lora_enable": true,
+    "lora_r": 32,
+    "lora_alpha": 128,
+    "lora_dropout": 0.05,
+    "bits": 4,
+    "gradient_checkpointing": true,
+    "logging_steps": 1000,
+    "logging_first_step": true,
+    "dataloader_num_workers": 8,
+    "dataloader_prefetch_factor": 4,
+    "dataloader_pin_memory": true,
+    "dataloader_persistent_workers": true,
+    "eval_strategy": "steps",
+    "eval_steps": 25000,
+    "save_strategy": "steps",
+    "save_steps": 25000,
+    "save_total_limit": 4,
+    "metric_for_best_model": "eval_loss",
+    "greater_is_better": false,
+    "load_best_model_at_end": true
+  },
+  "inference": {
+    "checkpoint_selection": "checkpoint-270000",
+    "checkpoint_dir": null,
+    "csv_output_path": "results/DVP_best.csv",
+    "max_samples": 0,
+    "temperature": 0.2,
+    "do_sample": false,
+    "num_beams": 1,
+    "top_p": 0.8,
+    "top_k": 40,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 256
+  },
+  "loss": {
+    "type": "causal_lm",
+    "lambda_ar": 1.0,
+    "lambda_global": 0.05,
+    "lambda_vardpp": 0.2,
+    "vardpp": {
+      "enable": false,
+      "warmup_steps": 100,
+      "siglip_model": "google/siglip-so400m-patch14-384",
+      "use_reference_summary": true,
+      "gamma": 2,
+      "sigma": 0.8,
+      "epsilon": 0.00001,
+      "mu": 3.0,
+      "alpha_cardinality": 0.3,
+      "salience_head_dim": 512,
+      "save_predictions": true,
+      "save_predictions_samples": 5
+    },
+    "global_alignment": {
+      "enable": false,
+      "temperature": 0.07,
+      "temperature_learnable": true,
+      "negative_bank_size": 2048,
+      "adapter_dropout": 0.1,
+      "warmup_steps": 100
+    }
+  }
+}

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "SPeCTrA-Sum: Towards Visually Grounded Multimodal Summarization via Cross-Modal Transformer and Gated Attention"
+message: "If you use this software, please cite our paper."
+authors:
+  - family-names: Ali
+    given-names: Abid
+  - family-names: Molla
+    given-names: Diego
+  - family-names: Naseem
+    given-names: Usman
+version: 1.0.0
+date-released: 2026-06-30
+url: "https://github.com/abidmeeraj/SPeCTrA-Sum"
+license: Apache-2.0
+preferred-citation:
+  type: proceedings
+  title: "Towards Visually Grounded Multimodal Summarization via Cross-Modal Transformer and Gated Attention"
+  authors:
+    - family-names: Ali
+      given-names: Abid
+    - family-names: Molla
+      given-names: Diego
+    - family-names: Naseem
+      given-names: Usman
+  collection-title: "Findings of the Association for Computational Linguistics: ACL 2026"
+  start: 29032
+  end: 29047
+  year: 2026
